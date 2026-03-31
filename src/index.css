@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #121212;
+  --color-electric-blue: #0055FF;
+  --color-safety-yellow: #FFD700;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-charcoal text-white antialiased selection:bg-electric-blue selection:text-white;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(0, 85, 255, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl md:rounded-[2.5rem] shadow-2xl transition-all duration-500;
+    box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.3),
+      inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-panel:hover {
+    @apply border-white/20 md:-translate-y-2;
+    box-shadow: 
+      0 30px 60px rgba(0, 0, 0, 0.4),
+      inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .neon-glow-blue {
+    box-shadow: 0 0 40px rgba(0, 85, 255, 0.25);
+  }
+  
+  .neon-glow-yellow {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.25);
+  }
+
+  .btn-primary {
+    @apply relative px-6 md:px-10 py-3 md:py-5 bg-electric-blue text-white rounded-xl md:rounded-2xl font-black uppercase italic tracking-widest overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-3;
+    background: linear-gradient(135deg, #0055FF 0%, #0033AA 100%);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(0, 85, 255, 0.25);
+  }
+
+  .btn-secondary {
+    @apply relative px-6 md:px-10 py-3 md:py-5 bg-white/5 border border-white/10 text-white rounded-xl md:rounded-2xl font-black uppercase italic tracking-widest overflow-hidden transition-all duration-300 hover:bg-white/10 hover:border-white/20 active:scale-95 flex items-center justify-center gap-3;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 85, 255, 0.3);
+}
+
+.leaflet-container {
+  background: #121212 !important;
+  filter: invert(100%) hue-rotate(180deg) brightness(0.8) contrast(1.2);
+}
+
+.safe-route-popup .leaflet-popup-content-wrapper {
+  @apply bg-charcoal/90 backdrop-blur-lg text-white border border-electric-blue/50 rounded-2xl;
+  background-color: var(--color-charcoal) !important; /* Fallback for Leaflet override */
+}
+
+.safe-route-popup .leaflet-popup-tip {
+  @apply bg-electric-blue/50;
+  background-color: var(--color-electric-blue) !important; /* Fallback for Leaflet override */
+}
+@import "leaflet/dist/leaflet.css";

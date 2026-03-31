@@ -1,0 +1,7 @@
+{
+  "name": "GrandTheft",
+  "description": "A professional road safety platform. Your small help can save a life. Dashcam-integrated AI monitoring.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
